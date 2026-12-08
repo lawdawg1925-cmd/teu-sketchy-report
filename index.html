@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TEU Sketchy Report</title>
+  <meta name="theme-color" content="#0B2A5B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="TEU Sketchy">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <script>
+    // Opened from the Home Screen icon? Go straight to the Sketchy Report app.
+    // Opened in a normal browser tab (QR code)? Stay here and show the launcher.
+    (function () {
+      var APP = 'https://script.google.com/macros/s/AKfycbyLoLA5hu-lCbitRs4arnYSRFiPMtr21xNd-9TCEDagx2coAQNPAwVh8UnYoD-L7eVjmA/exec';
+      var home = false;
+      try { home = new URLSearchParams(location.search).get('home') === '1'; } catch (e) {}
+      var standalone = false;
+      try { standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) {}
+      if (home || standalone) {
+        document.documentElement.className = 'go';
+        location.replace(APP);
+      }
+    })();
+  </script>
+  <style>
+    :root { --navy: #0B2A5B; --soft: #EEF3FA; --line: #D5DEEC; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--soft); color: #0B1B33;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-text-size-adjust: 100%; }
+    html.go body { visibility: hidden; }
+    .appbar { background: var(--navy); color: #fff; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: flex; align-items: center; gap: 12px; }
+    .appbar img { height: 46px; width: auto; display: block; }
+    .appbar .t1 { font-weight: 700; font-size: 18px; line-height: 1.15; }
+    .appbar .t2 { font-size: 12.5px; opacity: .9; margin-top: 2px; }
+    main { max-width: 520px; margin: 0 auto; padding: 22px 16px 32px; }
+    .card { background: #fff; border-radius: 20px; padding: 22px 18px; margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(11,42,91,.08), 0 6px 18px rgba(11,42,91,.06); }
+    .logos { display: flex; justify-content: center; align-items: center; gap: 26px; margin: 4px 0 18px; }
+    .logos img { height: 110px; width: auto; display: block; }
+    h1 { color: var(--navy); font-size: 24px; text-align: center; margin: 0 0 18px; }
+    .open { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--navy); color: #fff;
+      font-weight: 800; font-size: 20px; letter-spacing: .3px; padding: 20px 14px; border-radius: 18px; }
+    .open:active { transform: scale(.98); }
+    .hs h2 { color: var(--navy); font-size: 18px; margin: 0 0 12px; }
+    .hs h3 { color: var(--navy); font-size: 16px; margin: 12px 0 4px; }
+    .hs ol { margin: 0; padding-left: 22px; font-size: 15.5px; line-height: 1.45; }
+    .hs li { margin: 2px 0; }
+    .install { display: none; width: 100%; margin-top: 14px; border: 2px solid var(--navy); background: #fff; color: var(--navy);
+      font: inherit; font-weight: 700; font-size: 17px; padding: 13px; border-radius: 16px; cursor: pointer; }
+    .install.on { display: block; }
+    .foot { text-align: center; color: #3D5175; font-size: 13px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="appbar">
+    <img src="icons/pnp_logo.png" alt="Philippine National Police">
+    <div>
+      <div class="t1">TEU Sketchy Report</div>
+      <div class="t2">Traffic Enforcement Unit • NCPO • PNP</div>
+    </div>
+    <img src="icons/ncpo_logo.png" alt="Naga City Police Office" style="margin-left:auto;">
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="logos">
+        <img src="icons/pnp_logo.png" alt="Philippine National Police logo">
+        <img src="icons/ncpo_logo.png" alt="Naga City Police Office logo">
+      </div>
+      <h1>Sketchy Report (SMS Report)</h1>
+      <a class="open" id="openBtn" href="https://script.google.com/macros/s/AKfycbyLoLA5hu-lCbitRs4arnYSRFiPMtr21xNd-9TCEDagx2coAQNPAwVh8UnYoD-L7eVjmA/exec">OPEN SKETCHY REPORT APP</a>
+    </section>
+
+    <section class="card hs">
+      <h2>Put it on your Home Screen first</h2>
+      <h3>iPhone (Safari)</h3>
+      <ol>
+        <li>Tap the Share button (square with an arrow).</li>
+        <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      </ol>
+      <h3>Android (Chrome)</h3>
+      <ol>
+        <li>Tap the menu (⋮) at the top right.</li>
+        <li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li>
+      </ol>
+      <button class="install" id="installBtn" type="button">Install</button>
+    </section>
+    <p class="foot">Next time, tap the NCPO icon on your Home Screen.</p>
+  </main>
+
+  <script>
+    // Android Chrome: offer an Install button when the browser allows it.
+    var deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtn').classList.add('on');
+    });
+    document.getElementById('installBtn').addEventListener('click', function () {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.finally(function () {
+        deferredPrompt = null;
+        document.getElementById('installBtn').classList.remove('on');
+      });
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
